@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoAI - معلم الإنجليزية الذكي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'IBM+Plex+Sans+Arabic', sans-serif;
+            background-color: #f8fafc;
+            overflow: hidden;
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: #e2e8f0;
+            border-radius: 10px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Enhanced Message Appearance Animation */
+        .message-appear {
+            opacity: 0;
+            animation: messageEntry 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes messageEntry {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px) scale(0.98); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        /* Animation Delays */
+        .anim-delay-100 { animation-delay: 100ms; }
+        .anim-delay-200 { animation-delay: 200ms; }
+        .anim-delay-300 { animation-delay: 300ms; }
+        .anim-delay-400 { animation-delay: 400ms; }
+        
+        /* تأثير تموج الميكروفون */
+        .ripple-btn::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(239, 68, 68, 0.4);
+            border-radius: 50%;
+            animation: ripple 1.5s infinite;
+            z-index: -1;
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* Waveform Animation */
+        .waveform-container {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            height: 20px;
+        }
+        .waveform-bar {
+            width: 3px;
+            height: 100%;
+            background-color: white;
+            border-radius: 10px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        .waveform-bar:nth-child(2) { animation-delay: 0.1s; }
+        .waveform-bar:nth-child(3) { animation-delay: 0.2s; }
+        .waveform-bar:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 18px; }
+        }
+        
+        .dot-flashing {
+          position: relative;
+          width: 4px;
+          height: 4px;
+          border-radius: 5px;
+          background-color: #ef4444;
+          color: #ef4444;
+          animation: dot-flashing 1s infinite linear alternate;
+          animation-delay: 0.5s;
+        }
+        .dot-flashing::before, .dot-flashing::after {
+          content: "";
+          display: inline-block;
+          position: absolute;
+          top: 0;
+        }
+        .dot-flashing::before {
+          left: -8px;
+          width: 4px;
+          height: 4px;
+          border-radius: 5px;
+          background-color: #ef4444;
+          color: #ef4444;
+          animation: dot-flashing 1s infinite linear alternate;
+          animation-delay: 0s;
+        }
+        .dot-flashing::after {
+          left: 8px;
+          width: 4px;
+          height: 4px;
+          border-radius: 5px;
+          background-color: #ef4444;
+          color: #ef4444;
+          animation: dot-flashing 1s infinite linear alternate;
+          animation-delay: 1s;
+        }
+        @keyframes dot-flashing {
+          0% { background-color: #ef4444; }
+          50%, 100% { background-color: rgba(239, 68, 68, 0.2); }
+        }
+
+        /* Dynamic Background Animation */
+        .dynamic-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(120deg, #f8fafc 0%, #f1f5f9 50%, #f8fafc 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            transition: all 2s ease-in-out;
+        }
+
+        .blob-1 {
+            background-color: #818cf8;
+            top: -100px;
+            right: -100px;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-2 {
+            background-color: #c084fc;
+            bottom: -100px;
+            left: -100px;
+            animation: float 25s infinite alternate-reverse;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 40px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Activity Reactivity */
+        .bg-active-thinking .blob-1 { background-color: #4f46e5; opacity: 0.5; transform: scale(1.2); }
+        .bg-active-thinking .blob-2 { background-color: #9333ea; opacity: 0.5; transform: scale(1.2); }
+        
+        .bg-active-listening .blob-1 { background-color: #ef4444; opacity: 0.4; }
+        .bg-active-listening .blob-2 { background-color: #f43f5e; opacity: 0.4; }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
+</body>
+</html>

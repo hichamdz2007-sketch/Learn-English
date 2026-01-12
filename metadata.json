@@ -1,0 +1,7 @@
+{
+  "name": "LingoAI English Tutor",
+  "description": "An AI-powered English language tutor that helps Arabic speakers improve their English through conversation and real-time corrections.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
